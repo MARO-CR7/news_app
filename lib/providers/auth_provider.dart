@@ -11,7 +11,7 @@ class AuthProvider extends ChangeNotifier {
     required String email,
     required String password,
   }) async {
-    final temp = await AuthService.signUp(
+    final temp = await AuthService.register(
       name: name,
       phone: phone,
       email: email,
@@ -26,10 +26,7 @@ class AuthProvider extends ChangeNotifier {
     required String email,
     required String password,
   }) async {
-    final temp = await AuthService.login(
-      email: email,
-      password: password,
-    );
+    final temp = await AuthService.login(email: email, password: password);
     auth = temp;
 
     return temp.status;

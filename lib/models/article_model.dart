@@ -17,21 +17,23 @@ class ArticleModel {
 }
 
 class Article {
-  final List<ArticleModel> articles;
+  List<ArticleModel> articles;
 
-  new({required this.articles});
+  Article({required this.articles});
 
   factory Article.fromJson(Map<String, dynamic> json) {
-    final tempList = json["articles"].map<ArticleModel>(
-      (item) => ArticleModel(
-        imageUrl: item["imageUrl"],
-        title: item["title"],
-        description: item["description"],
-        author: item["author"],
-        publishedAt: item["publishedAt"],
-        content: item["content"],
-      ),
-    ).toList();
+    final tempList = json["articles"]
+        .map<ArticleModel>(
+          (article) => ArticleModel(
+            imageUrl: article["urlToImage"] ?? "",
+            title: article["title"] ?? "",
+            description: article["description"] ?? "",
+            author: article["author"] ?? "",
+            publishedAt: article["publishedAt"] ?? "",
+            content: article["content"] ?? "",
+          ),
+        )
+        .toList();
 
     return Article(articles: tempList);
   }
